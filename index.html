@@ -595,7 +595,7 @@
   .art-no span,.reg-no,.qa-no,.sub-no,.nav-links a span,.cl.on .cl-old,.rl-cmt.human .rl-who b,.eyebrow .num{color:var(--red-text);}
   .cl.on .cl-old{text-decoration-color:var(--red-text);}
   /* hero: one-line, word-level redline */
-  .rl-word{max-width:19ch;}
+  .rl-word{max-width:none;}
   .rl-word .rl-old,.rl-word .rl-ins{display:inline;margin:0;min-height:0;}
   .rl-word .rl-ins{text-decoration:none;color:var(--blue);}
   .rl-word #rl-ins-text{text-decoration:underline;text-decoration-thickness:.035em;text-underline-offset:.12em;}
@@ -931,6 +931,36 @@
   .pr-no del:nth-of-type(1){transition-delay:.5s}.pr-no del:nth-of-type(2){transition-delay:.8s}.pr-no del:nth-of-type(3){transition-delay:1.1s}
   @media (max-width:800px){.pr{grid-template-columns:1fr;}.pr-card{padding:22px 20px;}}
   @media (prefers-reduced-motion:reduce){.pr-no del{transition:none !important;}}
+  /* calmer hero */
+  .hero-kick span{display:block;}
+  .hero-kick{margin-top:36px;font-family:var(--font-display);font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:400;letter-spacing:-.01em;color:var(--ink);max-width:30ch;}
+  .hero-sub{margin-top:14px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink-soft);max-width:52ch;}
+  .hero-sub .ul{color:var(--ink);}
+  .rl-hero .da-wrap{position:relative;margin-top:52px;}
+  .da-side{padding-top:30px;}
+  .da-pause{position:absolute;right:14px;bottom:14px;z-index:6;width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--ink);cursor:pointer;opacity:.75;transition:opacity .2s;}
+  .da-pause:hover,.da-pause:focus-visible{opacity:1;}
+  .da-pause svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+  .da-pause svg .f{fill:currentColor;stroke:none;}
+  /* hero with room to breathe */
+  .rl-hero{padding-top:0;}
+  .hero-top{min-height:calc(100svh - 76px - 110px);display:flex;flex-direction:column;justify-content:center;padding:72px 0 40px;}
+  .hero-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:clamp(48px,7vh,88px);padding-top:32px;border-top:1px solid var(--line);}
+  .hero-intro .hero-kick{margin-top:0;}
+  .hero-intro .hero-sub{margin-top:4px;max-width:44ch;}
+  .rl-hero .da-wrap{margin-top:0;}
+  @media (max-width:800px){
+    .hero-top{min-height:0;padding:56px 0 48px;}
+    .hero-intro{grid-template-columns:1fr;gap:18px;margin-top:40px;padding-top:24px;}
+  }
+  /* hero centred, like the other section heads */
+  .hero-top{align-items:center;text-align:center;}
+  .rl-hero .rl-h1.rl-word{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:center;}
+  .hero-intro{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:0;padding-top:0;width:100%;}
+  .hero-intro::before{content:"";width:64px;height:2px;background:var(--red);margin-bottom:20px;}
+  .hero-intro .hero-kick{max-width:none;}
+  .hero-intro .hero-sub{margin:0 auto;max-width:52ch;}
+  @media (max-width:800px){.hero-intro{gap:14px;}.hero-intro::before{margin-bottom:12px;}}
   /* reveal */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
   .reveal.in{opacity:1;transform:none;}
@@ -998,27 +1028,20 @@
 <main id="top">
 <section class="hero rl-hero">
 <div class="wrap">
+  <div class="hero-top">
   <h1 class="rl-h1 rl-word" aria-label="Contract review by your playbook.">
     <span id="rl-bar" class="rl-change on" aria-hidden="true"></span>
-    <span aria-hidden="true">Contract review by <del id="rl-old" class="rl-old struck">the book</del> <ins id="rl-ins" class="rl-ins"><span id="rl-ins-text">your playbook</span><span id="rl-caret" class="rl-caret"></span><span id="rl-ghost" class="rl-ghost"></span></ins>.</span>
+    <span aria-hidden="true">Contract review by<br> <del id="rl-old" class="rl-old struck">the book.</del> <ins id="rl-ins" class="rl-ins"><span id="rl-ins-text">your playbook.</span><span id="rl-caret" class="rl-caret"></span><span id="rl-ghost" class="rl-ghost"></span></ins></span>
   </h1>
-  <div class="rl-pair">
-    <div class="rl-item">
-      <a class="rl-label" href="#how">The Playbook Engine <i aria-hidden="true">→</i></a>
-      <p class="rl-kicker"><span>Your playbook is already written.</span> <span>It’s in your redlines.</span></p>
-      <p class="sub">Joan turns the contracts your team has already negotiated into your playbook.</p>
-    </div>
-    <div class="rl-item">
-      <a class="rl-label" href="#how">The Contract Reviewer <i aria-hidden="true">→</i></a>
-      <p class="rl-kicker"><span>Joan suggests the redlines.</span> <span>You make the call.</span></p>
-      <p class="sub">Every new contract is checked against that playbook: risks flagged, redlines suggested, the same answer whoever reviews.</p>
-    </div>
+  <div class="hero-intro">
+  <p class="hero-kick"><span>Your playbook is already written.</span> <span>It&#8217;s in your redlines.</span></p>
+  <p class="hero-sub">Joan turns the contracts your team has already negotiated into your playbook, then reviews every new contract against it. <span class="ul">Your counsel makes the call.</span></p>
+  </div>
   </div>
   <div class="da-wrap">
   <div class="da" id="da" role="img" aria-label="Animated walkthrough of Joan. The Playbook Engine drafts a liability playbook from past negotiations and legal signs it off. A new MSA is uploaded and reviewed: Joan flags unlimited liability and proposes a cap of 12 months' fees. The counsel accepts, and the suggestions are written back to the Word file as tracked changes.">
   <div class="da-stage" id="da-stage" aria-hidden="true">
     <aside class="da-side">
-      <svg class="da-logo" viewBox="0 0 214.73 104.78"><use href="#joan-logo"></use></svg>
       <nav>
         <span class="da-nav" data-n="pb"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2.5zM13.5 3.5H9A1.5 1.5 0 0 0 7.5 5v8A1.5 1.5 0 0 1 9 11.5h4.5z"/></svg>Playbook</span>
         <span class="da-nav" data-n="docs"><svg viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>Documents</span>
@@ -1108,12 +1131,7 @@
     <svg class="da-cursor" id="da-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#23211c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
   </div>
   </div>
-  <div class="da-ctrl">
-    <span class="da-step" data-s="pb">1 · The playbook</span>
-    <span class="da-step" data-s="rev">2 · The review</span>
-    <span class="da-step" data-s="out">3 · Back to Word</span>
-    <button type="button" class="da-pause" id="da-pause" aria-label="Pause animation">Pause</button>
-  </div>
+  <button type="button" class="da-pause" id="da-pause" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg></button>
 </div>
 </div>
 </section>
@@ -1303,7 +1321,7 @@
     fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else window.addEventListener('resize',fit);
     if(reduce){finalState();btn.hidden=true;return;}
     reset();scene('pb');step('pb');
-    btn.addEventListener('click',function(){paused=!paused;btn.textContent=paused?'Play':'Pause';btn.setAttribute('aria-label',paused?'Play animation':'Pause animation');sync();});
+    btn.addEventListener('click',function(){paused=!paused;btn.innerHTML=paused?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" class="f"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>';btn.setAttribute('aria-label',paused?'Play animation':'Pause animation');sync();});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var v=e.isIntersecting;if(v!==visible){visible=v;sync();}});},{threshold:.25}).observe(wrap);} else {visible=true;sync();}
   })();
   /* example review: Markup/Final, Accept, Edit, Mark handled, Dismiss */
